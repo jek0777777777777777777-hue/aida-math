@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Аида Афаунова — репетитор по математике. Индивидуальная подготовка к ОГЭ и ЕГЭ, тарифы, подбор программы и запись в Telegram.">
-  <title>Аида Афаунова — репетитор по математике (ОГЭ / ЕГЭ)</title>
+  <meta name="description" content="Аида Афаунова — репетитор по математике. Подготовка к ОГЭ и повышение успеваемости, тарифы, подбор программы и запись в Telegram.">
+  <title>Аида Афаунова — репетитор по математике (ОГЭ и успеваемость)</title>
   <style>
     :root {
       --bg: #f4f5f0;
@@ -196,6 +196,8 @@
     .status { font-weight: 600; min-height: 22px; }
 
     footer { padding: 24px 0; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
 
     @media (min-width: 760px) {
       .nav-links { display: flex; }
@@ -221,8 +223,8 @@
     <section>
       <div class="container hero-grid">
         <div>
-          <h1>Подготовка к ОГЭ и ЕГЭ по математике без зубрёжки</h1>
-          <p class="lead">Индивидуальные занятия 1 на 1: находим слабые места, выстраиваем план под цель экзамена и разбираем оформление второй части.</p>
+          <h1>Подготовка к ОГЭ и повышение успеваемости по математике</h1>
+          <p class="lead">Индивидуальные занятия 1 на 1: закрываем пробелы в школьной программе, уверенно готовимся к ОГЭ и разбираем оформление сложных задач.</p>
           <div class="actions">
             <a class="btn" href="#lead-form">Записаться на диагностику</a>
             <a class="btn btn-ghost" href="https://t.me/MurDim" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
@@ -230,7 +232,7 @@
           <div class="stats">
             <div class="stat"><strong>4 года</strong><span>опыта в школе</span></div>
             <div class="stat"><strong>1 на 1</strong><span>индивидуально</span></div>
-            <div class="stat"><strong>ОГЭ / ЕГЭ</strong><span>база и профиль</span></div>
+            <div class="stat"><strong>ОГЭ</strong><span>и успеваемость</span></div>
           </div>
         </div>
       </div>
@@ -239,7 +241,7 @@
     <section id="about">
       <div class="container">
         <h2>О преподавателе</h2>
-        <p class="lead">Меня зовут Аида Афаунова. Работаю в школе 4 года, знаю типичные ловушки в вычислениях и оформлении. Начинаем с диагностики, выдаём конспекты и проверяем каждое домашнее задание.</p>
+        <p class="lead">Меня зовут Аида Афаунова. Работаю в школе 4 года, помогаю подтянуть текущие оценки и подготовиться к ОГЭ без зубрёжки. Начинаем с диагностики, выдаём конспекты и проверяем каждое домашнее задание.</p>
       </div>
     </section>
 
@@ -274,13 +276,13 @@
         <h2>Калькулятор-подборщик</h2>
         <div class="calc-box">
           <div class="chip-group" role="radiogroup" aria-label="Класс">
-            <label class="chip"><input type="radio" name="grade" value="9" checked><span>9 класс (ОГЭ)</span></label>
-            <label class="chip"><input type="radio" name="grade" value="11"><span>11 класс (ЕГЭ)</span></label>
+            <label class="chip"><input type="radio" name="grade" value="5-8" checked><span>5–8 классы</span></label>
+            <label class="chip"><input type="radio" name="grade" value="9"><span>9 класс (ОГЭ)</span></label>
           </div>
           <div class="chip-group" role="radiogroup" aria-label="Цель">
-            <label class="chip"><input type="radio" name="goal" value="base" checked><span>База</span></label>
-            <label class="chip"><input type="radio" name="goal" value="profile"><span>Профиль</span></label>
-            <label class="chip"><input type="radio" name="goal" value="high"><span>Высокий балл</span></label>
+            <label class="chip"><input type="radio" name="goal" value="grades" checked><span>Повышение успеваемости</span></label>
+            <label class="chip"><input type="radio" name="goal" value="oge-base"><span>ОГЭ: уверенная база</span></label>
+            <label class="chip"><input type="radio" name="goal" value="oge-high"><span>ОГЭ: высокий балл</span></label>
           </div>
           <div class="result" id="calc-result" aria-live="polite"></div>
         </div>
@@ -356,7 +358,7 @@
   </main>
 
   <footer>
-    <div class="container">Аида Афаунова · Telegram: @MurDim · +7 (962) 772-88-82</div>
+    <div class="container">Аида Афаунова · Telegram: <a href="https://t.me/MurDim" target="_blank" rel="noopener noreferrer">@MurDim</a></div>
   </footer>
 
   <script>
@@ -387,19 +389,19 @@
     tariffSelect.addEventListener("change", () => selectTariff(tariffSelect.value, false));
 
     const recommendations = {
-      "9-base": { title: "ОГЭ: уверенная база", tariff: "Базовый абонемент (8 занятий)", text: "Закрываем алгебру, геометрию и практический блок." },
-      "9-profile": { title: "ОГЭ: углублённый трек", tariff: "Базовый абонемент (8 занятий)", text: "Фокус на сложные задачи второй части и стабильный максимум." },
-      "9-high": { title: "ОГЭ: интенсив", tariff: "Интенсив (12 занятий)", text: "Частые пробники на время и отработка сложных комбинаций." },
-      "11-base": { title: "ЕГЭ база", tariff: "Диагностика и разбор (60 мин)", text: "Точечная проверка тем и подготовка к экзамену без перегруза." },
-      "11-profile": { title: "ЕГЭ профиль", tariff: "Базовый абонемент (8 занятий)", text: "Системная первая часть + базовая вторая часть с проверкой." },
-      "11-high": { title: "ЕГЭ профиль 80+", tariff: "Интенсив (12 занятий)", text: "Параметры, экономика, стереометрия и регулярные пробники." }
+      "5-8-grades": { title: "Повышение успеваемости", tariff: "Базовый абонемент (8 занятий)", text: "Закрываем пробелы в школьной программе и подтягиваем оценки." },
+      "5-8-oge-base": { title: "Ранний старт к ОГЭ", tariff: "Диагностика и разбор (60 мин)", text: "Проверяем базу и закладываем фундамент заранее." },
+      "5-8-oge-high": { title: "Углублённый старт", tariff: "Базовый абонемент (8 занятий)", text: "Системная практика и уверенное решение сложных задач." },
+      "9-grades": { title: "Успеваемость в 9 классе", tariff: "Базовый абонемент (8 занятий)", text: "Поддерживаем текущие оценки и параллельно готовимся к экзамену." },
+      "9-oge-base": { title: "ОГЭ: уверенная база", tariff: "Базовый абонемент (8 занятий)", text: "Закрываем алгебру, геометрию и практический блок." },
+      "9-oge-high": { title: "ОГЭ: интенсив", tariff: "Интенсив (12 занятий)", text: "Частые пробники на время и отработка второй части." }
     };
 
     const calcResult = document.getElementById("calc-result");
     function getCalcState() {
       const grade = document.querySelector('input[name="grade"]:checked').value;
       const goal = document.querySelector('input[name="goal"]:checked').value;
-      return { grade, goal, rec: recommendations[`${grade}-${goal}`] || recommendations["9-base"] };
+      return { grade, goal, rec: recommendations[`${grade}-${goal}`] || recommendations["9-oge-base"] };
     }
 
     function renderCalc() {
@@ -451,7 +453,7 @@
     function buildLeadText() {
       const { grade, goal, rec } = getCalcState();
       return [
-        "Заявка на занятия по математике (ОГЭ/ЕГЭ):",
+        "Заявка на занятия по математике (ОГЭ / успеваемость):",
         `Имя: ${form.name.value.trim()}`,
         `Контакт: ${form.contact.value.trim()}`,
         `Тариф: ${form.tariff.value}`,
