@@ -466,14 +466,22 @@
       return Math.max(0, COOLDOWN_MS - (Date.now() - last));
     }
 
-    document.getElementById("copy-btn").addEventListener("click", async () => {
-      const text = buildLeadText();
+    async function copyToClipboard(text) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return false;
       try {
         await navigator.clipboard.writeText(text);
-        statusEl.textContent = "Текст заявки скопирован в буфер обмена.";
+        return true;
       } catch {
-        statusEl.textContent = "Не удалось скопировать автоматически — отправьте через Telegram.";
+        return false;
       }
+    }
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const text = buildLeadText();
+      const ok = await copyToClipboard(text);
+      statusEl.textContent = ok
+        ? "Текст заявки скопирован в буфер обмена."
+        : "Не удалось скопировать автоматически — откройте Telegram и вставьте вручную.";
     });
 
     form.addEventListener("submit", async (e) => {
@@ -507,16 +515,19 @@
           statusEl.textContent = "Заявка отправлена через бота.";
           return;
         } catch {
-          statusEl.textContent = "Бот не ответил — открываю Telegram с готовым текстом...";
+          statusEl.textContent = "Бот не ответил — копирую текст и открываю Telegram...";
         } finally {
           clearTimeout(timer);
         }
       }
 
       localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      const copied = await copyToClipboard(text);
       const tgUrl = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`;
-      window.open(tgUrl, "_blank", "noopener,noreferrer");
-      statusEl.textContent = "Открыт Telegram с готовой заявкой для @MurDim.";
+      statusEl.textContent = copied
+        ? "Текст заявки скопирован. Открываю Telegram — если поле пустое, нажмите Вставить."
+        : "Открываю Telegram — если поле пустое, нажмите «Скопировать текст заявки».";
+      window.location.href = tgUrl;
     });
   </script>
 </body>
